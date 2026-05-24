@@ -8,14 +8,14 @@ import {
   Param,
   Delete,
   UseGuards,
-  Roles,
 } from '@nestjs/common';
+import { Roles } from '../common/decorators/roles.decorator';
 import { ProductsService } from './products.service';
 import { CreateProductDto } from './dto/create-product.dto';
 import { ApiTags, ApiOperation, ApiResponse, ApiBearerAuth } from '@nestjs/swagger';
-import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
-import { RolesGuard } from '../auth/guards/roles.guard';
-import { Role } from '../auth/enums/role.enum';
+import { JwtAuthGuard } from '../common/guards/jwt-auth.guard';
+import { RolesGuard } from '../common/guards/roles.guard';
+import { Role } from '../common/enums/role.enum';
 
 @ApiTags('Products')
 @Controller('api/products')
@@ -24,29 +24,29 @@ export class ProductsController {
 
   @Get()
   @ApiOperation({
-    summary: 'Отримати всі продукти',
-    description: 'Повертає список усіх продуктів з вкладеними категоріями. Публічний ендпоінт.',
+    summary: 'пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ',
+    description: 'пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ. пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ.',
   })
-  @ApiResponse({ status: 200, description: 'Список продуктів' })
+  @ApiResponse({ status: 200, description: 'пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ' })
   findAll() {
     return this.productsService.findAll();
   }
 
   @Get(':id')
-  @ApiOperation({ summary: 'Отримати продукт за ID' })
-  @ApiResponse({ status: 200, description: 'Продукт знайдено' })
-  @ApiResponse({ status: 404, description: 'Продукт не знайдено' })
+  @ApiOperation({ summary: 'пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅ ID' })
+  @ApiResponse({ status: 200, description: 'пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ' })
+  @ApiResponse({ status: 404, description: 'пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ' })
   findOne(@Param('id') id: number) {
     return this.productsService.findOne(id);
   }
 
   @Post()
   @ApiBearerAuth()
-  @ApiOperation({ summary: 'Створити продукт (admin)' })
-  @ApiResponse({ status: 201, description: 'Продукт створено' })
-  @ApiResponse({ status: 400, description: 'Помилка валідації' })
-  @ApiResponse({ status: 401, description: 'Не авторизовано' })
-  @ApiResponse({ status: 403, description: 'Недостатньо прав' })
+  @ApiOperation({ summary: 'пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ (admin)' })
+  @ApiResponse({ status: 201, description: 'пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ' })
+  @ApiResponse({ status: 400, description: 'пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ' })
+  @ApiResponse({ status: 401, description: 'пїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ' })
+  @ApiResponse({ status: 403, description: 'пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅ' })
   @UseGuards(JwtAuthGuard, RolesGuard)
   @Roles(Role.ADMIN)
   create(@Body() dto: CreateProductDto) {
@@ -55,9 +55,9 @@ export class ProductsController {
 
   @Patch(':id')
   @ApiBearerAuth()
-  @ApiOperation({ summary: 'Оновити продукт (admin)' })
-  @ApiResponse({ status: 200, description: 'Продукт оновлено' })
-  @ApiResponse({ status: 404, description: 'Продукт не знайдено' })
+  @ApiOperation({ summary: 'пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ (admin)' })
+  @ApiResponse({ status: 200, description: 'пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ' })
+  @ApiResponse({ status: 404, description: 'пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ' })
   @UseGuards(JwtAuthGuard, RolesGuard)
   @Roles(Role.ADMIN)
   update(@Param('id') id: number, @Body() dto: CreateProductDto) {
@@ -66,8 +66,8 @@ export class ProductsController {
 
   @Delete(':id')
   @ApiBearerAuth()
-  @ApiOperation({ summary: 'Видалити продукт (admin)' })
-  @ApiResponse({ status: 200, description: 'Продукт видалено' })
+  @ApiOperation({ summary: 'пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ (admin)' })
+  @ApiResponse({ status: 200, description: 'пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ' })
   @UseGuards(JwtAuthGuard, RolesGuard)
   @Roles(Role.ADMIN)
   remove(@Param('id') id: number) {

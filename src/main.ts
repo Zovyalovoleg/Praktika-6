@@ -1,11 +1,3 @@
-// Polyfill for util.isObject
-const util = require('util');
-if (!util.isObject) {
-  util.isObject = function(value) {
-    return value !== null && typeof value === 'object';
-  };
-}
-
 import { NestFactory } from '@nestjs/core';
 import { AppModule } from './app.module';
 import { LoggingInterceptor } from './common/interceptors/logging.interceptor';

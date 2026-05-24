@@ -1,6 +1,6 @@
 ## Student
-- Name: Student Name
-- Group: Group Number
+- Name: Зав'ялов Олег Ігорович
+- Group: 232/1
 
 ## Практичне заняття №6 — Interceptors + Exception Filters + Swagger
 
@@ -42,11 +42,6 @@
 cp .env.example .env
 docker compose up --build
 ```
-
-### Swagger UI
-http://localhost:3000/api/docs
-
-![Swagger](swagger-screenshot.png)
 
 ### Формат успішної відповіді
 ```json
