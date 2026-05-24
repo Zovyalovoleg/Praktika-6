@@ -1,3 +1,11 @@
+// Polyfill for util.isObject
+const util = require('util');
+if (!util.isObject) {
+  util.isObject = function(value) {
+    return value !== null && typeof value === 'object';
+  };
+}
+
 import { NestFactory } from '@nestjs/core';
 import { AppModule } from './app.module';
 import { LoggingInterceptor } from './common/interceptors/logging.interceptor';
@@ -18,8 +26,8 @@ async function bootstrap() {
   const config = new DocumentBuilder()
     .setTitle('MiniShop API')
     .setDescription(
-      'REST API ??? ??????????? ????????-????????. ' +
-      '?????????????? ????? JWT Bearer token.',
+      'REST API для навчального інтернет-магазину. ' +
+      'Автентифікація через JWT Bearer token.',
     )
     .setVersion('1.0')
     .addBearerAuth()
